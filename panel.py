@@ -248,11 +248,16 @@ class Panel:
         ball = pygame.Surface((d, d))
         ball.fill(SKY)
         k = 2.2  # px per degree of pitch
-        cx, cy = R, R + pitch * k
-        a = math.radians(-bank)
+        # The ball's horizon tilts WITH the real one in the windshield: bank
+        # right (positive) = counter-clockwise on screen, right end up. It was
+        # mirrored until 2026-11-28 (user spotted it rolling against the view).
+        a = math.radians(bank)
         dx, dy = math.cos(a), -math.sin(a)  # horizon direction, rotated by bank
         big = 3 * d
         nx, ny = -dy, dx  # points toward the ground side
+        # Nose up slides the whole ball toward its ground side (along its own
+        # tilted axis, as a real gyro ball turns), not straight down the screen.
+        cx, cy = R + nx * pitch * k, R + ny * pitch * k
         p1 = (cx - dx * big, cy - dy * big)
         p2 = (cx + dx * big, cy + dy * big)
         pygame.draw.polygon(ball, GROUND, [p1, p2, (p2[0] + nx * big, p2[1] + ny * big),
