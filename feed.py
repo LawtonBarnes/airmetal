@@ -32,6 +32,7 @@ class Report:
     category: str
     squawk: str
     rssi: float | None  # dBFS, the receiver's signal strength
+    actype: str = ""  # ICAO type (B738, S76...) from readsb's aircraft DB, for the flyover sound
 
 
 def _report(a, now):
@@ -54,6 +55,7 @@ def _report(a, now):
         category=a.get("category", ""),
         squawk=a.get("squawk", ""),
         rssi=float(a["rssi"]) if "rssi" in a else None,
+        actype=(a.get("t") or "").strip(),
     )
 
 

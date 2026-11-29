@@ -348,9 +348,9 @@ class App:
             track = self.update(dt)
             self.update_lighting()
             c = self.cam
-            slant_nm = math.hypot(math.hypot(c.x, c.z), c.y) / M_PER_NM
-            self.sound.update(audio.kind_for(track.info.category if track.info else "") if track else None,
-                              slant_nm, dt)
+            info = track.info if track else None
+            self.sound.update(audio.kind_for(info.category, info.actype) if info else None,
+                              info.actype if info else "", (c.x, c.y, c.z) if track else None, now_wall)
             if self.about is not None:
                 top = self.about.copy() if self.power_dialog is not None else self.about
             else:

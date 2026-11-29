@@ -75,6 +75,7 @@ class Track:
             r.callsign = r.callsign or self.info.callsign
             r.category = r.category or self.info.category
             r.squawk = r.squawk or self.info.squawk
+            r.actype = r.actype or self.info.actype
             if r.rssi is None:
                 r.rssi = self.info.rssi
         self.info = r

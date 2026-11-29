@@ -6,7 +6,7 @@ what differs between hosts or gets tuned live; everything else lives here.
 import configparser
 import os
 
-VERSION = "0.9"
+VERSION = "1.0"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_PATH = os.path.join(BASE_DIR, "settings.ini")
@@ -96,7 +96,9 @@ DEFAULTS = {
     "audio": {
         # Flyover sound for the aircraft being ridden (audio.py): on/off.
         "enabled": "on",
-        # Silent past this slant range from the shop (NM); loudest right at it.
+        # Where a flyover has faded into the background (slant NM from the
+        # shop). Level falls 6 dB per doubling of distance inside it, full
+        # volume at 0.4 NM; ~4 matched the real flybys AMBIENCE recorded.
         "range_nm": "4",
         # Master level, 0-1, before the amp.
         "volume": "0.8",
