@@ -207,8 +207,9 @@ class Presenter:
     def __init__(self, out, view_size, frame_size, dither, font, threaded=True):
         self.out = out
         self.stage = pygame.Surface(view_size, 0, 32)
-        self.dither = (dithermod.Dither(self.stage, render3d.sky_colors(dithermod.SKY_ELEVATIONS))
-                       if dither else None)
+        method = dithermod.method_name(dither)
+        self.dither = (dithermod.Dither(self.stage, render3d.sky_colors(dithermod.SKY_ELEVATIONS), method)
+                       if method else None)
         self.frame = pygame.Surface(frame_size)
         self.cache = None  # a composed frame kept for reuse (the gate), without its note
         self.font = font

@@ -68,7 +68,10 @@ DEFAULTS = {
         "trees": "off",
         # The windshield's last step: one fixed 256-color palette through a
         # 4x4 ordered dither, so ground, roads and sky look like one engine
-        # (on/off; ~17ms a frame on a Pi 3B+). Picked on the wall 2026-10-29.
+        # (~17ms a frame on a Pi 3B+). Picked on the wall 2026-10-29.
+        # off | on (= bayer) | bayer | bluenoise | diffusion -- see dither.py.
+        # bluenoise/diffusion avoid the moire a 4x4 grid can make on
+        # lower-resolution tubes (EXITROW's JVCs, 2026-12-17).
         "dither": "on",
         # Roads etc. are drawn out to this share of each style's distance
         # (scenery.LINE_STYLES). Full range sometimes drew roads past the
@@ -151,7 +154,7 @@ def load():
         "ground_scale": cp.getfloat("view", "ground_scale"),
         "ground_filter": cp.get("view", "ground_filter"),
         "trees": cp.getboolean("view", "trees"),
-        "dither": cp.getboolean("view", "dither"),
+        "dither": cp.get("view", "dither").strip().lower(),  # dither.method_name() reads it
         "saturation": cp.getfloat("view", "saturation"),
         "line_range": cp.getfloat("view", "line_range"),
         "blur": cp.get("view", "blur").strip().lower(),

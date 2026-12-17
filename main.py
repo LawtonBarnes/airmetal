@@ -124,8 +124,9 @@ class App:
         self.view.line_range = self.s["line_range"]
         if self.s["windsock_height_m"] > 0:
             self.view.set_props(windsock.build(self.s["windsock_height_m"], self.s["windsock_wind_from"]))
-        self.dither = (dithermod.Dither(self.view.surface, render3d.sky_colors(dithermod.SKY_ELEVATIONS))
-                       if self.s["dither"] else None)
+        method = dithermod.method_name(self.s["dither"])
+        self.dither = (dithermod.Dither(self.view.surface, render3d.sky_colors(dithermod.SKY_ELEVATIONS), method)
+                       if method else None)
         self.view_big = pygame.Surface((config.FRAME_W, config.VIEW_H))
         self.blur = self.s["blur"] if self.s["blur"] in blurmod.MODES else "off"
         self.clock = ARGS.clock or self.s["clock"]
@@ -217,7 +218,7 @@ class App:
             ("HOME", self.s["location_name"].upper()),
             ("DELAY", f"{self.s['delay_sec']:g} SEC"),
             ("FOV", f"{self.s['fov_deg']:g} DEG"),
-            ("DITHER", "ON" if self.dither is not None else "OFF"),
+            ("DITHER", self.dither.method.upper() if self.dither is not None else "OFF"),
             ("BLUR", self.blur.upper()),
             ("TARGET", f"{self.s['fps']:g} FPS"),
             ("PIXELS", f"{config.FRAME_W // self.pixel_size}x{config.VIEW_H // self.pixel_size}"),
